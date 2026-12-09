@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables (never commit real credentials or secrets)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Production builds & logs
+frontend/dist/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

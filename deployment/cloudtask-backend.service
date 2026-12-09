@@ -1,0 +1,34 @@
+# ==============================================================================
+# CloudTask Backend Systemd Unit (Ubuntu Server 24.04)
+# ==============================================================================
+# Place at: /etc/systemd/system/cloudtask-backend.service
+# Enable & start:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now cloudtask-backend
+#   sudo systemctl status cloudtask-backend
+# ==============================================================================
+
+[Unit]
+Description=CloudTask Express REST API Backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/cloudtask/backend
+EnvironmentFile=/etc/cloudtask/backend.env
+ExecStart=/usr/bin/node /var/www/cloudtask/backend/src/server.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cloudtask-backend
+
+# Basic process hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
